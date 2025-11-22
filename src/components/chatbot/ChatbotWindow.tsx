@@ -7,6 +7,8 @@ import { ChatInput } from "./ChatInput";
 import { chatbot } from "@/lib/chatbot/chatbotEngine";
 import { generateId } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+import { BookingForm, BookingFormData } from "./BookingForm";
+import { ApplicationForm, ApplicationFormData } from "./ApplicationForm";
 
 interface ChatbotWindowProps {
   isOpen: boolean;
@@ -50,15 +52,16 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
       sender: "user",
       timestamp: new Date(),
     };
-    setMessages((prev) => [...prev, userMessage]);
+    const updatedMessages = [...messages, userMessage];
+    setMessages(updatedMessages);
     setSuggestions([]);
 
     // Show typing indicator
     setIsTyping(true);
 
     try {
-      // Get bot response
-      const response = await chatbot.processMessage(text);
+      // Get bot response with conversation history
+      const response = await chatbot.processMessage(text, updatedMessages);
 
       // Add bot message
       const botMessage: Message = {
@@ -74,7 +77,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
       console.error("Error processing message:", error);
       const errorMessage: Message = {
         id: generateId(),
-        text: "Sorry, I encountered an error. Please try again.",
+        text: "Sorry, I encountered an error. Please try again. Make sure the Groq API is configured correctly.",
         sender: "bot",
         timestamp: new Date(),
       };
