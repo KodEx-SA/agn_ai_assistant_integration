@@ -79,7 +79,7 @@ export const ServicesSection: React.FC = () => {
             <span className="text-sm font-medium">Our Expertise</span>
           </motion.div>
 
-          <h2 className="text-5xl md:text-6xl font-bold mb-6">
+          <h2 className="text-4xl md:text-5xl font-bold mb-5">
             Comprehensive{" "}
             <span className="relative inline-block">
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">

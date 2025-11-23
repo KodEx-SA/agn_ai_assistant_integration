@@ -94,7 +94,7 @@ export const Header: React.FC = () => {
                   AI Global Networks
                 </span>
                 <span className="text-[10px] text-orange-500 font-medium tracking-wider uppercase">
-                  Innovation Lab
+                  Innovation Company
                 </span>
               </div>
             </motion.a>

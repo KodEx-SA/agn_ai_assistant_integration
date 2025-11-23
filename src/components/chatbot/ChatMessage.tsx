@@ -1,8 +1,9 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Bot, User } from "lucide-react";
+import { User } from "lucide-react";
 import { Message } from "@/types";
 import { formatTime } from "@/lib/utils";
+import { ChatbotIcon } from "./ChatbotIcon";
 
 interface ChatMessageProps {
   message: Message;
@@ -20,7 +21,7 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({ message }) => {
     >
       {isBot && (
         <div className="flex-shrink-0 w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center">
-          <Bot size={18} className="text-white" />
+          <ChatbotIcon size={18} className="text-white" animated={false} />
         </div>
       )}
 

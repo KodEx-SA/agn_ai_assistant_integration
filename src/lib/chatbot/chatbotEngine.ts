@@ -7,7 +7,8 @@ export class ChatbotEngine {
   // Call the API route for AI-powered responses
   public async processMessage(
     message: string,
-    history: Message[]
+    history: Message[],
+    modelId: string = "llama-3.3-70b"
   ): Promise<ChatbotResponse> {
     try {
       // Update conversation history
@@ -22,6 +23,7 @@ export class ChatbotEngine {
         body: JSON.stringify({
           message,
           conversationHistory: history.slice(-6), // Send last 6 messages for context
+          modelId, // Pass selected model
         }),
       });
 
@@ -157,9 +159,10 @@ export class ChatbotEngine {
   // Handle suggestion clicks
   public async handleSuggestion(
     suggestion: string,
-    history: Message[]
+    history: Message[],
+    modelId: string = "llama-3.3-70b"
   ): Promise<ChatbotResponse> {
-    return this.processMessage(suggestion, history);
+    return this.processMessage(suggestion, history, modelId);
   }
 }
 

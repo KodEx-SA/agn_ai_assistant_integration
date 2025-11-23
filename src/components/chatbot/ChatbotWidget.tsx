@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, X } from "lucide-react";
+import { X } from "lucide-react";
 import { ChatbotWindow } from "./ChatbotWindow";
+import { ModernBotIcon } from "./ChatbotIcon";
 
 export const ChatbotWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -43,7 +44,7 @@ export const ChatbotWidget: React.FC = () => {
               transition={{ duration: 0.2 }}
               className="relative"
             >
-              <MessageCircle size={28} />
+              <ModernBotIcon size={32} className="text-white" animated={true} />
               {/* Notification dot */}
               <span className="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-white animate-pulse" />
             </motion.div>
